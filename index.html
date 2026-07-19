@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RVpos System - UI Prototype</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Nunito', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            light: '#FFF5F0',
+                            orange: '#F99C70',
+                            orangeHover: '#F78A58',
+                            dark: '#333333',
+                            gray: '#8C8C8C',
+                            bg: '#F9FAFB', // Light gray background for app
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F1D4C3; /* Outer peachy background */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        .app-container {
+            width: 100%;
+            max-width: 1440px;
+            height: 90vh;
+            background-color: #FFFFFF;
+            border-radius: 2rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            display: flex;
+        }
+        
+        /* Hide scrollbar for clean UI */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <!-- Left Sidebar -->
+        <aside class="w-64 border-r border-gray-100 flex flex-col justify-between p-6">
+            <div>
+                <div class="text-2xl font-bold text-brand-dark mb-10 flex items-center gap-2">
+                    <span class="text-brand-orange">Purr'</span>Coffee
+                </div>
+                <nav class="space-y-2">
+                    <a href="#" class="flex items-center gap-4 px-4 py-3 text-brand-gray hover:text-brand-orange hover:bg-brand-light rounded-xl transition">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                        <span class="font-semibold">Home page</span>
+                    </a>
+                    <a href="#" class="flex items-center gap-4 px-4 py-3 text-brand-dark bg-brand-light rounded-xl transition">
+                        <svg class="w-5 h-5 text-brand-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"></path></svg>
+                        <span class="font-semibold">Menu</span>
+                    </a>
+                    <a href="#" class="flex items-center gap-4 px-4 py-3 text-brand-gray hover:text-brand-orange hover:bg-brand-light rounded-xl transition justify-between">
+                        <div class="flex items-center gap-4">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+                            <span class="font-semibold">My orders</span>
+                        </div>
+                        <span class="bg-brand-orange text-white text-xs font-bold px-2 py-0.5 rounded-full">12</span>
+                    </a>
+                    <a href="#" class="flex items-center gap-4 px-4 py-3 text-brand-gray hover:text-brand-orange hover:bg-brand-light rounded-xl transition">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <span class="font-semibold">History</span>
+                    </a>
+                    <a href="#" class="flex items-center gap-4 px-4 py-3 text-brand-gray hover:text-brand-orange hover:bg-brand-light rounded-xl transition mt-8">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                        <span class="font-semibold">Partners</span>
+                    </a>
+                    <a href="#" class="flex items-center gap-4 px-4 py-3 text-brand-gray hover:text-brand-orange hover:bg-brand-light rounded-xl transition">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                        <span class="font-semibold">Settings</span>
+                    </a>
+                </nav>
+                <a href="#" class="mt-8 flex items-center gap-4 px-4 py-3 text-brand-orange bg-brand-light rounded-xl transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+                    <span class="font-semibold">Donate to shelter</span>
+                </a>
+            </div>
+            
+            <a href="#" class="flex items-center gap-4 px-4 py-3 text-brand-gray hover:text-brand-dark transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
+                <span class="font-semibold">Log out</span>
+            </a>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 bg-brand-bg flex flex-col min-w-0">
+            <!-- Header -->
+            <header class="h-24 bg-white flex items-center justify-between px-8 border-b border-gray-100">
+                <div class="flex-1 max-w-xl relative flex items-center">
+                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                    </div>
+                    <input type="text" class="block w-full pl-11 pr-32 py-3 bg-gray-50 border-transparent rounded-full text-sm placeholder-gray-400 focus:border-brand-orange focus:ring-brand-orange focus:bg-white focus:outline-none" placeholder="Search...">
+                    <button class="absolute right-2 px-5 py-1.5 bg-brand-orange text-white text-sm font-semibold rounded-full flex items-center gap-2 hover:bg-brand-orangeHover transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>
+                        Filter
+                    </button>
+                </div>
+                
+                <div class="flex items-center gap-4 ml-8">
+                    <img src="https://i.pravatar.cc/150?img=11" alt="Albert Flores" class="w-10 h-10 rounded-full border-2 border-white shadow-sm">
+                    <div class="text-sm">
+                        <div class="font-bold text-brand-dark">Albert Flores</div>
+                        <div class="text-gray-400">purrcaf@gmail.com</div>
+                    </div>
+                    <button class="text-gray-400 hover:text-brand-dark ml-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"></path></svg>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Content Area -->
+            <div class="flex-1 overflow-y-auto no-scrollbar p-8">
+                <!-- Categories -->
+                <div class="flex items-center gap-3 mb-8 overflow-x-auto no-scrollbar pb-2">
+                    <button class="px-6 py-2.5 bg-brand-orange text-white font-semibold rounded-full whitespace-nowrap shadow-md shadow-brand-orange/30">Coffee</button>
+                    <button class="px-6 py-2.5 bg-white text-brand-gray font-semibold rounded-full whitespace-nowrap hover:bg-gray-50 border border-gray-100">Non Coffee</button>
+                    <button class="px-6 py-2.5 bg-white text-brand-gray font-semibold rounded-full whitespace-nowrap hover:bg-gray-50 border border-gray-100">Food</button>
+                    <button class="px-6 py-2.5 bg-white text-brand-gray font-semibold rounded-full whitespace-nowrap hover:bg-gray-50 border border-gray-100">Snack</button>
+                    <button class="px-6 py-2.5 bg-white text-brand-gray font-semibold rounded-full whitespace-nowrap hover:bg-gray-50 border border-gray-100">Dessert</button>
+                </div>
+
+                <h2 class="text-2xl font-extrabold text-brand-dark mb-6">Coffee menu</h2>
+
+                <!-- Product Grid -->
+                <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+                    
+                    <!-- Product Card 1 -->
+                    <div class="bg-white p-5 rounded-3xl flex gap-5 border border-gray-100">
+                        <div class="w-24 h-32 bg-gray-50 rounded-2xl flex-shrink-0 flex items-center justify-center p-2">
+                            <!-- Placeholder image for Cappuccino -->
+                            <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?ixlib=rb-1.2.1&auto=format&fit=crop&w=150&q=80" alt="Cappuccino" class="w-full h-full object-cover rounded-xl shadow-sm mix-blend-multiply">
+                        </div>
+                        <div class="flex-1 flex flex-col">
+                            <div class="flex justify-between items-start">
+                                <h3 class="font-bold text-lg text-brand-dark">Cappuccino</h3>
+                                <span class="font-extrabold text-brand-orange">$4.98</span>
+                            </div>
+                            <p class="text-xs text-gray-400 mt-1 mb-3 line-clamp-2">The combination of coffee, milk, and palm sugar makes this drink have a delicious taste.</p>
+                            
+                            <div class="flex items-center gap-3 text-sm mb-4">
+                                <span class="text-gray-500 font-semibold">Size</span>
+                                <button class="px-3 py-1 bg-brand-dark text-white rounded-full text-xs font-semibold">Small</button>
+                                <button class="px-3 py-1 bg-white border border-gray-200 text-brand-gray rounded-full text-xs font-semibold hover:bg-gray-50">Large</button>
+                            </div>
+                            
+                            <div class="mt-auto flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <button class="text-gray-400 hover:text-brand-orange"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"></path></svg></button>
+                                    <span class="font-bold text-brand-dark">3</span>
+                                    <button class="text-gray-400 hover:text-brand-orange"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg></button>
+                                </div>
+                                <button class="px-6 py-2 bg-brand-orange text-white text-sm font-bold rounded-full shadow-md shadow-brand-orange/30">Added to cart</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 2 -->
+                    <div class="bg-white p-5 rounded-3xl flex gap-5 border border-gray-100">
+                        <div class="w-24 h-32 bg-gray-50 rounded-2xl flex-shrink-0 flex items-center justify-center p-2">
+                            <img src="https://images.unsplash.com/photo-1593443320739-77f74939d0da?ixlib=rb-1.2.1&auto=format&fit=crop&w=150&q=80" alt="Coffee Latte" class="w-full h-full object-cover rounded-xl shadow-sm mix-blend-multiply">
+                        </div>
+                        <div class="flex-1 flex flex-col">
+                            <div class="flex justify-between items-start">
+                                <h3 class="font-bold text-lg text-brand-dark">Coffee Latte</h3>
+                                <span class="font-extrabold text-brand-orange">$5.98</span>
+                            </div>
+                            <p class="text-xs text-gray-400 mt-1 mb-3 line-clamp-2">This coffee latte or coffee latte is one of the popular types of milk coffee.</p>
+                            
+                            <div class="flex items-center gap-3 text-sm mb-4">
+                                <span class="text-gray-500 font-semibold">Size</span>
+                                <button class="px-3 py-1 bg-white border border-gray-200 text-brand-gray rounded-full text-xs font-semibold hover:bg-gray-50">Small</button>
+                                <button class="px-3 py-1 bg-white border border-gray-200 text-brand-gray rounded-full text-xs font-semibold hover:bg-gray-50">Large</button>
+                            </div>
+                            
+                            <div class="mt-auto flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <button class="text-gray-400 hover:text-brand-orange"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"></path></svg></button>
+                                    <span class="font-bold text-brand-dark">2</span>
+                                    <button class="text-gray-400 hover:text-brand-orange"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg></button>
+                                </div>
+                                <button class="px-6 py-2 bg-white border border-gray-200 text-brand-orange text-sm font-bold rounded-full hover:bg-gray-50">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Product Card 3 -->
+                    <div class="bg-white p-5 rounded-3xl flex gap-5 border border-gray-100">
+                        <div class="w-24 h-32 bg-gray-50 rounded-2xl flex-shrink-0 flex items-center justify-center p-2">
+                            <img src="https://images.unsplash.com/photo-1551030173-122aabc4489c?ixlib=rb-1.2.1&auto=format&fit=crop&w=150&q=80" alt="Americano" class="w-full h-full object-cover rounded-xl shadow-sm mix-blend-multiply">
+                        </div>
+                        <div class="flex-1 flex flex-col">
+                            <div class="flex justify-between items-start">
+                                <h3 class="font-bold text-lg text-brand-dark">Americano</h3>
+                                <span class="font-extrabold text-brand-orange">$5.98</span>
+                            </div>
+                            <p class="text-xs text-gray-400 mt-1 mb-3 line-clamp-2">Americano coffee is espresso drinks combined with hot water.</p>
+                            
+                            <div class="flex items-center gap-3 text-sm mb-4">
+                                <span class="text-gray-500 font-semibold">Size</span>
+                                <button class="px-3 py-1 bg-white border border-gray-200 text-brand-gray rounded-full text-xs font-semibold hover:bg-gray-50">Small</button>
+                                <button class="px-3 py-1 bg-white border border-gray-200 text-brand-gray rounded-full text-xs font-semibold hover:bg-gray-50">Large</button>
+                            </div>
+                            
+                            <div class="mt-auto flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <button class="text-gray-400 hover:text-brand-orange"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"></path></svg></button>
+                                    <span class="font-bold text-brand-dark">1</span>
+                                    <button class="text-gray-400 hover:text-brand-orange"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg></button>
+                                </div>
+                                <button class="px-6 py-2 bg-white border border-gray-200 text-brand-orange text-sm font-bold rounded-full hover:bg-gray-50">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 4 -->
+                    <div class="bg-white p-5 rounded-3xl flex gap-5 border border-gray-100">
+                        <div class="w-24 h-32 bg-gray-50 rounded-2xl flex-shrink-0 flex items-center justify-center p-2">
+                            <img src="https://images.unsplash.com/photo-1579992357154-faf4bde95b3d?ixlib=rb-1.2.1&auto=format&fit=crop&w=150&q=80" alt="V60" class="w-full h-full object-cover rounded-xl shadow-sm mix-blend-multiply">
+                        </div>
+                        <div class="flex-1 flex flex-col">
+                            <div class="flex justify-between items-start">
+                                <h3 class="font-bold text-lg text-brand-dark">V60</h3>
+                                <span class="font-extrabold text-brand-orange">$5.98</span>
+                            </div>
+                            <p class="text-xs text-gray-400 mt-1 mb-3 line-clamp-2">The V60 technique is one of the most used techniques by barista.</p>
+                            
+                            <div class="flex items-center gap-3 text-sm mb-4">
+                                <span class="text-gray-500 font-semibold">Size</span>
+                                <button class="px-3 py-1 bg-white border border-gray-200 text-brand-gray rounded-full text-xs font-semibold hover:bg-gray-50">Small</button>
+                                <button class="px-3 py-1 bg-white border border-gray-200 text-brand-gray rounded-full text-xs font-semibold hover:bg-gray-50">Large</button>
+                            </div>
+                            
+                            <div class="mt-auto flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <button class="text-gray-400 hover:text-brand-orange"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"></path></svg></button>
+                                    <span class="font-bold text-brand-dark">3</span>
+                                    <button class="text-gray-400 hover:text-brand-orange"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg></button>
+                                </div>
+                                <button class="px-6 py-2 bg-white border border-gray-200 text-brand-orange text-sm font-bold rounded-full hover:bg-gray-50">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Right Sidebar (Cart) -->
+        <aside class="w-[360px] bg-white border-l border-gray-100 flex flex-col">
+            <div class="p-8 pb-4">
+                <div class="flex justify-between items-end mb-6">
+                    <h2 class="text-2xl font-extrabold text-brand-dark">Cart</h2>
+                    <span class="text-gray-400 text-sm">Order #3243</span>
+                </div>
+                
+                <div class="flex p-1 bg-gray-50 rounded-full mb-6">
+                    <button class="flex-1 py-2 text-sm font-bold bg-brand-dark text-white rounded-full shadow-sm">Delivery</button>
+                    <button class="flex-1 py-2 text-sm font-semibold text-gray-500 rounded-full hover:bg-gray-100">Dine in</button>
+                    <button class="flex-1 py-2 text-sm font-semibold text-gray-500 rounded-full hover:bg-gray-100">Take away</button>
+                </div>
+            </div>
+
+            <div class="flex-1 overflow-y-auto no-scrollbar px-8">
+                <!-- Cart Item 1 -->
+                <div class="flex gap-4 mb-6">
+                    <div class="w-16 h-20 bg-gray-50 rounded-xl flex items-center justify-center p-1 flex-shrink-0">
+                        <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80" alt="Cappuccino" class="w-full h-full object-cover rounded-lg mix-blend-multiply">
+                    </div>
+                    <div class="flex-1 flex flex-col justify-between py-1">
+                        <div>
+                            <h4 class="font-bold text-brand-dark leading-tight">Cappuccino</h4>
+                            <p class="text-xs text-gray-400 mt-1">Small - 200g</p>
+                        </div>
+                        <div class="flex items-center justify-between mt-2">
+                            <span class="font-extrabold text-brand-dark">$ 14.94</span>
+                            <div class="flex items-center gap-2">
+                                <button class="w-6 h-6 rounded-full border border-gray-200 flex items-center justify-center text-gray-400 hover:text-brand-orange hover:border-brand-orange"><svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"></path></svg></button>
+                                <span class="font-bold text-sm text-brand-dark">3</span>
+                                <button class="w-6 h-6 rounded-full border border-gray-200 flex items-center justify-center text-gray-400 hover:text-brand-orange hover:border-brand-orange"><svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cart Item 2 -->
+                <div class="flex gap-4 mb-6">
+                    <div class="w-16 h-20 bg-gray-50 rounded-xl flex items-center justify-center p-1 flex-shrink-0">
+                        <img src="https://images.unsplash.com/photo-1593443320739-77f74939d0da?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80" alt="Coffee Latte" class="w-full h-full object-cover rounded-lg mix-blend-multiply">
+                    </div>
+                    <div class="flex-1 flex flex-col justify-between py-1">
+                        <div>
+                            <h4 class="font-bold text-brand-dark leading-tight">Coffee Latte</h4>
+                            <p class="text-xs text-gray-400 mt-1">Small - 200g</p>
+                        </div>
+                        <div class="flex items-center justify-between mt-2">
+                            <span class="font-extrabold text-brand-dark">$ 5.98</span>
+                            <div class="flex items-center gap-2">
+                                <button class="w-6 h-6 rounded-full border border-gray-200 flex items-center justify-center text-gray-400 hover:text-brand-orange hover:border-brand-orange"><svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"></path></svg></button>
+                                <span class="font-bold text-sm text-brand-dark">1</span>
+                                <button class="w-6 h-6 rounded-full border border-gray-200 flex items-center justify-center text-gray-400 hover:text-brand-orange hover:border-brand-orange"><svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cart Footer -->
+            <div class="p-8 border-t border-gray-100 bg-white mt-auto">
+                <div class="space-y-3 mb-6">
+                    <div class="flex justify-between text-sm">
+                        <span class="text-gray-400 font-semibold">Items</span>
+                        <span class="font-bold text-brand-dark">$ 20.92</span>
+                    </div>
+                    <div class="flex justify-between text-sm">
+                        <span class="text-gray-400 font-semibold">Discounts</span>
+                        <span class="font-bold text-brand-dark">-$ 3.00</span>
+                    </div>
+                    <div class="flex justify-between pt-2">
+                        <span class="text-lg font-bold text-brand-dark">Total</span>
+                        <span class="text-2xl font-extrabold text-brand-orange">$ 17.92</span>
+                    </div>
+                </div>
+                <button class="w-full py-4 bg-brand-orange text-white font-bold rounded-2xl shadow-lg shadow-brand-orange/40 hover:bg-brand-orangeHover transition transform hover:-translate-y-0.5">
+                    Place an order
+                </button>
+            </div>
+        </aside>
+
+    </div>
+</body>
+</html>
