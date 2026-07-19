@@ -18,7 +18,7 @@
             <div class="h-[72px] flex items-center justify-between px-4 lg:px-8 border-b border-gray-200 bg-white flex-shrink-0">
                 <!-- Left: Logo & Back -->
                 <div class="flex items-center gap-6">
-                    <div class="text-xl font-extrabold tracking-tight"><span class="text-brand-orange">RV</span> Caffe</div>
+                    <div class="text-xl font-extrabold tracking-tight">{{ \App\Models\Setting::get('store_name', 'My Store') }}</div>
                     <a href="{{ route('dashboard') }}" class="hidden sm:flex items-center gap-2 text-sm font-bold text-gray-600 hover:text-brand-orange transition-colors">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
                         {{ __('dashboard.title') }}
@@ -48,7 +48,7 @@
                         </button>
                     </form>
                     <!-- Mobile Cart Toggle Button -->
-                    <button @click="cartOpen = true" class="lg:hidden p-2 text-gray-600 rounded-md hover:bg-gray-100 relative">
+                    <button @click="cartOpen = true" aria-label="Open Cart" class="lg:hidden p-2 text-gray-600 rounded-md hover:bg-gray-100 relative">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
                         <span x-show="cart.length > 0" x-text="cart.length" class="absolute top-1 right-1 bg-brand-orange text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center"></span>
                     </button>
@@ -148,7 +148,7 @@
                     <svg class="w-5 h-5 text-brand-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
                     {{ __('pos.current_order') }}
                 </h2>
-                <button @click="cartOpen = false" class="lg:hidden text-gray-400 hover:text-gray-900 p-2">
+                <button @click="cartOpen = false" aria-label="Close Cart" class="lg:hidden text-gray-400 hover:text-gray-900 p-2">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                 </button>
             </div>
@@ -192,16 +192,16 @@
                             </div>
                             
                             <div class="flex items-center justify-between mt-3">
-                                <button @click="removeFromCart(item.cartId)" class="text-gray-400 hover:text-red-500 transition-colors">
+                                <button @click="removeFromCart(item.cartId)" aria-label="Remove item" class="text-gray-400 hover:text-red-500 transition-colors">
                                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
                                 </button>
                                 
                                 <div class="flex items-center gap-1 bg-gray-50 border border-gray-200 rounded-lg p-0.5">
-                                    <button @click="decreaseCartQty(item.cartId)" class="w-7 h-7 rounded-md flex items-center justify-center text-gray-600 hover:bg-white hover:shadow-sm transition-colors">
+                                    <button @click="decreaseCartQty(item.cartId)" aria-label="Decrease quantity" class="w-7 h-7 rounded-md flex items-center justify-center text-gray-600 hover:bg-white hover:shadow-sm transition-colors">
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M20 12H4"></path></svg>
                                     </button>
                                     <span class="text-sm font-bold text-gray-900 w-6 text-center" x-text="item.quantity"></span>
-                                    <button @click="increaseCartQty(item.cartId)" class="w-7 h-7 rounded-md flex items-center justify-center text-gray-600 hover:bg-white hover:shadow-sm transition-colors">
+                                    <button @click="increaseCartQty(item.cartId)" aria-label="Increase quantity" class="w-7 h-7 rounded-md flex items-center justify-center text-gray-600 hover:bg-white hover:shadow-sm transition-colors">
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"></path></svg>
                                     </button>
                                 </div>
@@ -258,7 +258,7 @@
             <div class="bg-white px-6 pt-5 pb-6">
                 <div class="flex justify-between items-center mb-5">
                     <h3 class="text-xl leading-6 font-bold text-gray-900" id="modal-title">{{ __('pos.choose_payment') }}</h3>
-                    <button @click="paymentModalOpen = false" class="text-gray-400 hover:text-gray-900 transition-colors focus:outline-none">
+                    <button @click="paymentModalOpen = false" aria-label="Close modal" class="text-gray-400 hover:text-gray-900 transition-colors focus:outline-none">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                     </button>
                 </div>
@@ -298,7 +298,7 @@
                         <h4 class="text-sm font-extrabold text-gray-900">{{ __('pos.scan_qris') }}</h4>
                     </div>
                     <div class="bg-gray-50 p-2 rounded-xl shadow-inner border border-gray-100 mb-3">
-                        <img :src="'https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=RVCAFFE-' + Date.now()" alt="QRIS Code" class="w-40 h-40 object-contain rounded-lg">
+                        <img :src="'https://api.qrserver.com/v1/create-qr-code/?size=150x150&data={{ urlencode(\App\Models\Setting::get('store_name', 'Store')) }}-' + Date.now()" alt="QRIS Code" class="w-40 h-40 object-contain rounded-lg">
                     </div>
                     <p class="text-xs font-semibold text-gray-500 text-center bg-gray-100 px-3 py-1 rounded-full mb-3">
                         {{ __('transaction.total') }}: <span class="text-brand-orange font-bold" x-text="formatRupiah(totalAmount * 1.1)"></span>
@@ -332,16 +332,16 @@
                 products: @json($products),
                 customers: @json($customers),
                 selectedCategory: null,
-                selectedCustomer: "",
-                cart: [],
+                selectedCustomer: "{{ session('duplicate_customer_id', '') }}",
+                cart: @json(session('duplicate_cart', [])),
                 toasts: [],
                 toastIdCounter: 0,
                 mobileMenuOpen: false,
-                cartOpen: false,
+                cartOpen: {{ session('duplicate_cart') ? 'true' : 'false' }},
                 paymentModalOpen: false,
                 paymentMethod: 'Cash',
                 isProcessing: false,
-                orderType: 'Dine In',
+                orderType: '{{ session('duplicate_order_type', 'Dine In') }}',
                 
                 init() {
                     if (this.categories.length > 0) {
@@ -472,7 +472,6 @@
                             alert(errorMsg);
                         }
                     } catch (error) {
-                        console.error('Error during checkout:', error);
                         this.showToast('{{ __('pos.network_error') }}');
                     } finally {
                         this.isProcessing = false;

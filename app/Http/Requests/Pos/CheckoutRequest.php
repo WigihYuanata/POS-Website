@@ -44,7 +44,7 @@ class CheckoutRequest extends FormRequest
                 if ($productId && isset($products[$productId])) {
                     $product = $products[$productId];
                     if ($product->stock < $quantity) {
-                        $validator->errors()->add("cart.{$index}.quantity", "Insufficient stock for {$product->name}. Only {$product->stock} left.");
+                        $validator->errors()->add("cart.{$index}.quantity", __('pos.stock_not_enough') . " {$product->stock}.");
                     }
                 }
             }

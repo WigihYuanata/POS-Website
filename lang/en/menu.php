@@ -10,4 +10,6 @@ return [
     'profile' => 'Profile',
     'logout' => 'Log Out',
     'settings' => 'Settings',
+    'general_settings' => 'General Settings',
+    'maintenance' => 'Maintenance',
 ];

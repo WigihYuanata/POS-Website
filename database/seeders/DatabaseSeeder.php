@@ -18,11 +18,11 @@ class DatabaseSeeder extends Seeder
             'name' => 'Admin POS',
             'email' => 'admin@pos.com',
             'password' => Hash::make('password'),
+            'is_admin' => true,
         ]);
 
         $this->call([
-            CategorySeeder::class,
-            ProductSeeder::class,
+            SettingSeeder::class,
         ]);
     }
 }

@@ -24,7 +24,15 @@ Route::middleware('auth')->group(function () {
     Route::resource('products', ProductController::class);
     Route::resource('customers', \App\Http\Controllers\CustomerController::class);
 
-    Route::delete('/transactions/history', [TransactionController::class, 'destroyHistory'])->name('transactions.destroyHistory');
+    // Settings & Maintenance (Admin Only)
+    Route::get('/settings/general', [\App\Http\Controllers\SettingsController::class, 'index'])->name('settings.index');
+    Route::post('/settings/general', [\App\Http\Controllers\SettingsController::class, 'update'])->name('settings.update');
+    Route::get('/settings/maintenance', [\App\Http\Controllers\SettingsController::class, 'maintenance'])->name('settings.maintenance');
+    Route::post('/settings/maintenance/reset', [\App\Http\Controllers\SettingsController::class, 'resetDemoData'])->name('settings.resetDemoData');
+    Route::post('/transactions/{transaction}/duplicate', [TransactionController::class, 'duplicate'])->name('transactions.duplicate');
+    Route::post('/transactions/{transaction}/void', [TransactionController::class, 'void'])->name('transactions.void');
+    Route::post('/transactions/{transaction}/refund', [TransactionController::class, 'refund'])->name('transactions.refund');
+    Route::delete('/transactions/{transaction}', [TransactionController::class, 'destroy'])->name('transactions.destroy');
     Route::get('/transactions', [TransactionController::class, 'index'])->name('transactions.index');
     Route::get('/transactions/{transaction}', [TransactionController::class, 'show'])->name('transactions.show');
 

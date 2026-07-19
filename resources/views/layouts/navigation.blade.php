@@ -49,6 +49,15 @@
                             {{ __('menu.profile') }}
                         </x-dropdown-link>
 
+                        @if(Auth::user()->is_admin)
+                        <x-dropdown-link :href="route('settings.index')">
+                            {{ __('menu.general_settings', ['default' => 'General Settings']) }}
+                        </x-dropdown-link>
+                        <x-dropdown-link :href="route('settings.maintenance')">
+                            {{ __('menu.maintenance', ['default' => 'Maintenance']) }}
+                        </x-dropdown-link>
+                        @endif
+
                         <form method="POST" action="{{ route('logout') }}">
                             @csrf
 
@@ -105,6 +114,15 @@
                 <x-responsive-nav-link :href="route('profile.edit')">
                     {{ __('menu.profile') }}
                 </x-responsive-nav-link>
+
+                @if(Auth::user()->is_admin)
+                <x-responsive-nav-link :href="route('settings.index')">
+                    {{ __('menu.general_settings', ['default' => 'General Settings']) }}
+                </x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('settings.maintenance')">
+                    {{ __('menu.maintenance', ['default' => 'Maintenance']) }}
+                </x-responsive-nav-link>
+                @endif
 
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf

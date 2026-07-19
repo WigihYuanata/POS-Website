@@ -22,9 +22,9 @@
             
             <div class="px-6 py-4 flex flex-col">
                 <div class="text-center mb-6">
-                    <h2 class="text-2xl font-extrabold text-gray-900 mb-1">RV Caffe</h2>
-                    <p class="text-xs text-gray-500 font-bold">123 Coffee Street, Brew City</p>
-                    <p class="text-xs text-gray-500 font-bold">Tel: (555) 123-4567</p>
+                    <h2 class="text-2xl font-extrabold text-gray-900 mb-1">{{ \App\Models\Setting::get('store_name', 'Store Name') }}</h2>
+                    <p class="text-xs text-gray-500 font-bold">{{ \App\Models\Setting::get('store_address', 'Store Address') }}</p>
+                    <p class="text-xs text-gray-500 font-bold">{{ __('settings.tel', ['default' => 'Tel']) }}: {{ \App\Models\Setting::get('store_phone', '-') }}</p>
                 </div>
 
                 <div class="flex justify-between items-center border-b border-dashed border-gray-300 pb-3 mb-3 text-xs font-bold text-gray-600">
@@ -37,8 +37,8 @@
                     </div>
                     <div class="text-right">
                         <p>{{ __('transaction.cashier') }}: {{ $transaction->user->name ?? __('transaction.unknown') }}</p>
-                        <p>{{ __('transaction.type') }}: {{ $transaction->order_type }}</p>
-                        <p>{{ __('transaction.payment') }}: {{ $transaction->payment_method }}</p>
+                        <p>{{ __('transaction.type') }} {{ $transaction->order_type }}</p>
+                        <p>{{ __('transaction.payment') }} {{ $transaction->payment_method }}</p>
                     </div>
                 </div>
 
@@ -73,8 +73,7 @@
 
                 <!-- Footer -->
                 <div class="text-center text-xs font-bold text-gray-500 space-y-1">
-                    <p>{{ __('transaction.thank_you') }}</p>
-                    <p>{{ __('transaction.please_come_again') }}</p>
+                    <p>{{ \App\Models\Setting::get('receipt_footer', __('transaction.thank_you')) }}</p>
                 </div>
             </div>
             

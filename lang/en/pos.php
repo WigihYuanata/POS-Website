@@ -65,4 +65,5 @@ return [
     'checkout_success' => 'Checkout successful',
     'checkout_failed' => 'Checkout failed. Please try again.',
     'stock_insufficient' => 'Insufficient stock for product: :name',
+    'new_sale' => 'New Sale',
 ];

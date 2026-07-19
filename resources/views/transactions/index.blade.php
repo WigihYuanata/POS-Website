@@ -4,10 +4,6 @@
             <h2 class="font-semibold text-xl text-gray-800 leading-tight">
                 {{ __('transaction.history') }}
             </h2>
-            <button x-data="" x-on:click.prevent="$dispatch('open-modal', 'confirm-delete-history')" class="px-4 py-2 bg-red-600 text-white text-sm font-bold rounded-lg hover:bg-red-700 transition-colors shadow-sm flex items-center gap-2">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
-                {{ __('transaction.delete_history') }}
-            </button>
         </div>
     </x-slot>
 
@@ -31,6 +27,7 @@
                             <select name="date_filter" x-model="filterType" class="w-full rounded-lg border-gray-300 shadow-sm focus:border-brand-orange focus:ring-brand-orange text-sm font-medium">
                                 <option value="all">{{ __('transaction.all_transactions') }}</option>
                                 <option value="today">{{ __('transaction.today') }}</option>
+                                <option value="yesterday">{{ __('transaction.yesterday') }}</option>
                                 <option value="last_7_days">{{ __('transaction.last_7_days') }}</option>
                                 <option value="this_month">{{ __('transaction.this_month') }}</option>
                                 <option value="month_year">{{ __('transaction.month_year') }}</option>
@@ -38,6 +35,32 @@
                             </select>
                         </div>
                         
+                        <!-- Status Filter -->
+                        <div class="md:col-span-1">
+                            <label class="block text-sm font-bold text-gray-700 mb-1">{{ __('transaction.status') }}</label>
+                            <select name="status" class="w-full rounded-lg border-gray-300 shadow-sm focus:border-brand-orange focus:ring-brand-orange text-sm font-medium">
+                                <option value="">{{ __('transaction.all_status') }}</option>
+                                <option value="Draft" {{ request('status') === 'Draft' ? 'selected' : '' }}>Draft</option>
+                                <option value="Pending" {{ request('status') === 'Pending' ? 'selected' : '' }}>Pending</option>
+                                <option value="Paid" {{ request('status') === 'Paid' ? 'selected' : '' }}>Paid</option>
+                                <option value="Completed" {{ request('status') === 'Completed' ? 'selected' : '' }}>Completed</option>
+                                <option value="Cancelled" {{ request('status') === 'Cancelled' ? 'selected' : '' }}>Cancelled</option>
+                                <option value="Refunded" {{ request('status') === 'Refunded' ? 'selected' : '' }}>Refunded</option>
+                                <option value="Voided" {{ request('status') === 'Voided' ? 'selected' : '' }}>Voided</option>
+                            </select>
+                        </div>
+
+                        <!-- Sort -->
+                        <div class="md:col-span-1">
+                            <label class="block text-sm font-bold text-gray-700 mb-1">{{ __('transaction.sort') }}</label>
+                            <select name="sort" class="w-full rounded-lg border-gray-300 shadow-sm focus:border-brand-orange focus:ring-brand-orange text-sm font-medium">
+                                <option value="newest" {{ request('sort') === 'newest' ? 'selected' : '' }}>{{ __('transaction.newest') }}</option>
+                                <option value="oldest" {{ request('sort') === 'oldest' ? 'selected' : '' }}>{{ __('transaction.oldest') }}</option>
+                                <option value="highest" {{ request('sort') === 'highest' ? 'selected' : '' }}>{{ __('transaction.highest') }}</option>
+                                <option value="lowest" {{ request('sort') === 'lowest' ? 'selected' : '' }}>{{ __('transaction.lowest') }}</option>
+                            </select>
+                        </div>
+
                         <!-- Buttons -->
                         <div class="md:col-span-1 flex items-end gap-2">
                             <button type="submit" class="flex-1 bg-brand-orange text-white px-4 py-2 rounded-lg font-bold shadow-sm hover:bg-[#E05A1F] transition-colors">{{ __('transaction.apply') }}</button>
@@ -108,6 +131,7 @@
                                     <th scope="col" class="px-6 py-3">{{ __('transaction.date') }}</th>
                                     <th scope="col" class="px-6 py-3">{{ __('transaction.cashier') }}</th>
                                     <th scope="col" class="px-6 py-3">{{ __('transaction.order_type') }}</th>
+                                    <th scope="col" class="px-6 py-3">{{ __('transaction.status') }}</th>
                                     <th scope="col" class="px-6 py-3">{{ __('transaction.total') }}</th>
                                     <th scope="col" class="px-6 py-3 text-right">{{ __('ui.action') }}</th>
                                 </tr>
@@ -127,6 +151,23 @@
                                         <td class="px-6 py-4">
                                             <span class="px-2 py-1 bg-gray-100 text-gray-800 text-xs font-semibold rounded">
                                                 {{ $tx->order_type }}
+                                            </span>
+                                        </td>
+                                        <td class="px-6 py-4">
+                                            @php
+                                                $statusColors = [
+                                                    'Paid' => 'bg-green-100 text-green-800',
+                                                    'Completed' => 'bg-blue-100 text-blue-800',
+                                                    'Draft' => 'bg-gray-100 text-gray-800',
+                                                    'Pending' => 'bg-yellow-100 text-yellow-800',
+                                                    'Cancelled' => 'bg-red-100 text-red-800',
+                                                    'Refunded' => 'bg-purple-100 text-purple-800',
+                                                    'Voided' => 'bg-red-100 text-red-800',
+                                                ];
+                                                $color = $statusColors[$tx->status] ?? 'bg-gray-100 text-gray-800';
+                                            @endphp
+                                            <span class="px-2 py-1 text-xs font-semibold rounded {{ $color }}">
+                                                {{ $tx->status }}
                                             </span>
                                         </td>
                                         <td class="px-6 py-4 font-bold text-gray-900">
@@ -162,46 +203,4 @@
         </div>
     </div>
 
-    <!-- Modal Delete History -->
-    <x-modal name="confirm-delete-history" :show="$errors->has('password')" focusable>
-        <form method="post" action="{{ route('transactions.destroyHistory') }}" class="p-6">
-            @csrf
-            @method('delete')
-
-            <h2 class="text-lg font-bold text-gray-900 flex items-center gap-2">
-                <svg class="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
-                {{ __('transaction.delete_history_confirm') }}
-            </h2>
-
-            <p class="mt-3 text-sm text-gray-600 bg-red-50 p-3 rounded-lg border border-red-100">
-                {{ __('transaction.delete_history_warning') }}
-            </p>
-
-            <div class="mt-6">
-                <label for="password" class="block text-sm font-bold text-gray-700 mb-1">{{ __('transaction.password') }} <span class="text-red-500">*</span></label>
-                <input
-                    id="password"
-                    name="password"
-                    type="password"
-                    class="mt-1 block w-full rounded-lg border-gray-300 shadow-sm focus:border-red-500 focus:ring-red-500 sm:text-sm"
-                    placeholder="{{ __('transaction.password_placeholder') }}"
-                    required
-                />
-                
-                @error('password')
-                    <p class="mt-2 text-sm font-semibold text-red-600">{{ $message }}</p>
-                @enderror
-            </div>
-
-            <div class="mt-6 flex justify-end gap-3">
-                <button type="button" x-on:click="$dispatch('close')" class="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg font-bold text-sm hover:bg-gray-200 transition-colors">
-                    {{ __('ui.cancel') }}
-                </button>
-
-                <button type="submit" class="px-4 py-2 bg-red-600 text-white rounded-lg font-bold text-sm shadow-sm hover:bg-red-700 transition-colors">
-                    {{ __('transaction.yes_delete') }}
-                </button>
-            </div>
-        </form>
-    </x-modal>
 </x-app-layout>

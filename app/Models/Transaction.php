@@ -13,7 +13,8 @@ class Transaction extends Model
         'tax_amount',
         'grand_total',
         'order_type',
-        'payment_method'
+        'payment_method',
+        'status'
     ];
 
     public function user()

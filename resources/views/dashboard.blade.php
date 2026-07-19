@@ -18,11 +18,11 @@
                         </svg>
                     </div>
                     <div class="ml-3">
-                        <h3 class="text-sm font-medium text-red-800">Peringatan Stok Menipis</h3>
+                        <h3 class="text-sm font-medium text-red-800">{{ __('dashboard.low_stock_warning', ['default' => 'Peringatan Stok Menipis']) }}</h3>
                         <div class="mt-2 text-sm text-red-700">
                             <ul class="list-disc pl-5 space-y-1">
                                 @foreach($lowStockProducts as $lowStock)
-                                <li>{{ $lowStock->name }} (Tersisa {{ $lowStock->stock }})</li>
+                                <li>{{ $lowStock->name }} ({{ __('dashboard.remaining', ['default' => 'Tersisa']) }} {{ $lowStock->stock }})</li>
                                 @endforeach
                             </ul>
                         </div>
@@ -91,7 +91,7 @@
                 
                 <!-- Order Types -->
                 <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
-                    <h3 class="text-lg font-bold text-gray-900 mb-4">Pesanan Berdasarkan Tipe</h3>
+                    <h3 class="text-lg font-bold text-gray-900 mb-4">{{ __('dashboard.orders_by_type', ['default' => 'Pesanan Berdasarkan Tipe']) }}</h3>
                     <div class="space-y-4">
                         @php
                             $totalOrderTypesCount = $orderTypes->sum('count') ?: 1; // prevent div by zero
@@ -111,14 +111,14 @@
                             </div>
                         @endforeach
                         @if($orderTypes->isEmpty())
-                            <p class="text-sm text-gray-500">Belum ada data tersedia.</p>
+                            <p class="text-sm text-gray-500">{{ __('dashboard.no_data', ['default' => 'Belum ada data tersedia.']) }}</p>
                         @endif
                     </div>
                 </div>
 
                 <!-- Payment Methods -->
                 <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
-                    <h3 class="text-lg font-bold text-gray-900 mb-4">Pendapatan Berdasarkan Metode Pembayaran</h3>
+                    <h3 class="text-lg font-bold text-gray-900 mb-4">{{ __('dashboard.revenue_by_payment', ['default' => 'Pendapatan Berdasarkan Metode Pembayaran']) }}</h3>
                     <div class="space-y-4">
                         @php
                             $totalPaymentRevenue = $paymentMethods->sum('total') ?: 1;
@@ -144,7 +144,7 @@
                             </div>
                         @endforeach
                         @if($paymentMethods->isEmpty())
-                            <p class="text-sm text-gray-500">Belum ada data tersedia.</p>
+                            <p class="text-sm text-gray-500">{{ __('dashboard.no_data', ['default' => 'Belum ada data tersedia.']) }}</p>
                         @endif
                     </div>
                 </div>
@@ -156,15 +156,15 @@
                 <!-- Top Products -->
                 <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
                     <div class="p-6 border-b border-gray-100">
-                        <h3 class="text-lg font-bold text-gray-900">5 Produk Terlaris</h3>
+                        <h3 class="text-lg font-bold text-gray-900">{{ __('dashboard.top_products', ['default' => '5 Produk Terlaris']) }}</h3>
                     </div>
                     <div class="overflow-x-auto">
                         <table class="w-full text-sm text-left text-gray-500">
                             <thead class="text-xs text-gray-700 uppercase bg-gray-50">
                                 <tr>
-                                    <th scope="col" class="px-6 py-3">Produk</th>
-                                    <th scope="col" class="px-6 py-3 text-right">Terjual</th>
-                                    <th scope="col" class="px-6 py-3 text-right">Pendapatan</th>
+                                    <th scope="col" class="px-6 py-3">{{ __('dashboard.product', ['default' => 'Produk']) }}</th>
+                                    <th scope="col" class="px-6 py-3 text-right">{{ __('dashboard.sold', ['default' => 'Terjual']) }}</th>
+                                    <th scope="col" class="px-6 py-3 text-right">{{ __('dashboard.revenue', ['default' => 'Pendapatan']) }}</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -176,7 +176,7 @@
                                             @else
                                                 <div class="w-8 h-8 rounded bg-gray-200"></div>
                                             @endif
-                                            {{ $item->product ? $item->product->name : 'Produk Telah Dihapus' }}
+                                            {{ $item->product ? $item->product->name : __('dashboard.product_deleted', ['default' => 'Produk Telah Dihapus']) }}
                                         </td>
                                         <td class="px-6 py-4 text-right font-bold text-gray-700">
                                             {{ $item->total_sold }}
@@ -187,7 +187,7 @@
                                     </tr>
                                 @empty
                                     <tr>
-                                        <td colspan="3" class="px-6 py-4 text-center text-gray-500">Belum ada penjualan.</td>
+                                        <td colspan="3" class="px-6 py-4 text-center text-gray-500">{{ __('dashboard.no_sales', ['default' => 'Belum ada penjualan.']) }}</td>
                                     </tr>
                                 @endforelse
                             </tbody>
@@ -205,9 +205,9 @@
                         <table class="w-full text-sm text-left text-gray-500">
                             <thead class="text-xs text-gray-700 uppercase bg-gray-50">
                                 <tr>
-                                    <th scope="col" class="px-6 py-3">ID</th>
-                                    <th scope="col" class="px-6 py-3">Waktu</th>
-                                    <th scope="col" class="px-6 py-3 text-right">Total</th>
+                                    <th scope="col" class="px-6 py-3">{{ __('dashboard.id', ['default' => 'ID']) }}</th>
+                                    <th scope="col" class="px-6 py-3">{{ __('dashboard.time', ['default' => 'Waktu']) }}</th>
+                                    <th scope="col" class="px-6 py-3 text-right">{{ __('dashboard.total', ['default' => 'Total']) }}</th>
                                 </tr>
                             </thead>
                             <tbody>

@@ -65,4 +65,5 @@ return [
     'checkout_success' => 'Checkout berhasil',
     'checkout_failed' => 'Checkout gagal. Silakan coba lagi.',
     'stock_insufficient' => 'Stok tidak mencukupi untuk produk: :name',
+    'new_sale' => 'Penjualan Baru',
 ];

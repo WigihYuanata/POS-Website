@@ -3,7 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\Transaction;
+use App\Models\Product;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
 
 class TransactionController extends Controller
 {
@@ -14,37 +17,30 @@ class TransactionController extends Controller
     {
         $query = Transaction::with(['user', 'customer']);
 
-        // 1. Search Logic
         if ($search = $request->input('search')) {
             $query->where(function ($q) use ($search) {
-                // Search Invoice ID (e.g., #00001 -> 1)
                 $cleanSearch = ltrim($search, '#0');
                 if (is_numeric($cleanSearch) && $cleanSearch > 0) {
                     $q->orWhere('id', $cleanSearch);
                 }
-                
-                // Search Customer Name
                 $q->orWhereHas('customer', function ($cq) use ($search) {
                     $cq->where('name', 'like', "%{$search}%");
                 });
-                
-                // Search Cashier/User Name
                 $q->orWhereHas('user', function ($uq) use ($search) {
                     $uq->where('name', 'like', "%{$search}%");
                 });
-                
-                // Search Product Name inside items
                 $q->orWhereHas('items.product', function ($pq) use ($search) {
                     $pq->where('name', 'like', "%{$search}%");
                 });
             });
         }
 
-        // 2. Date Filtering Logic
         $dateFilter = $request->input('date_filter');
         
         if ($dateFilter === 'today') {
             $query->whereDate('created_at', \Carbon\Carbon::today());
+        } elseif ($dateFilter === 'yesterday') {
+            $query->whereDate('created_at', \Carbon\Carbon::yesterday());
         } elseif ($dateFilter === 'last_7_days') {
             $query->where('created_at', '>=', \Carbon\Carbon::today()->subDays(7));
         } elseif ($dateFilter === 'this_month') {
@@ -66,7 +62,22 @@ class TransactionController extends Controller
             }
         }
 
-        $transactions = $query->orderBy('created_at', 'desc')->paginate(10)->appends($request->query());
+        if ($status = $request->input('status')) {
+            $query->where('status', $status);
+        }
+
+        $sort = $request->input('sort', 'newest');
+        if ($sort === 'newest') {
+            $query->orderBy('created_at', 'desc');
+        } elseif ($sort === 'oldest') {
+            $query->orderBy('created_at', 'asc');
+        } elseif ($sort === 'highest') {
+            $query->orderBy('grand_total', 'desc');
+        } elseif ($sort === 'lowest') {
+            $query->orderBy('grand_total', 'asc');
+        }
+
+        $transactions = $query->paginate(10)->appends($request->query());
             
         return view('transactions.index', compact('transactions'));
     }
@@ -81,25 +92,99 @@ class TransactionController extends Controller
     }
 
     /**
-     * Delete entire transaction history with password validation.
+     * Duplicate transaction items to cart.
      */
-    public function destroyHistory(Request $request)
+    public function duplicate(Transaction $transaction)
     {
+        $transaction->load('items.product');
+        $cart = [];
+        foreach ($transaction->items as $item) {
+            if ($item->product) {
+                $cart[] = [
+                    'id' => $item->product->id,
+                    'name' => $item->product->name,
+                    'price' => $item->price,
+                    'quantity' => $item->quantity,
+                    'stock' => $item->product->stock,
+                    'cartId' => $item->product->id
+                ];
+            }
+        }
+        
+        session()->flash('duplicate_cart', $cart);
+        if ($transaction->customer_id) {
+            session()->flash('duplicate_customer_id', $transaction->customer_id);
+        }
+        session()->flash('duplicate_order_type', $transaction->order_type);
+
+        return redirect()->route('pos.index')->with('success', __('transaction.duplicate_success'));
+    }
+
+    /**
+     * Void the transaction.
+     */
+    public function void(Transaction $transaction)
+    {
+        if (!in_array($transaction->status, ['Paid', 'Completed'])) {
+            return back()->withErrors(['error' => __('transaction.invalid_status')]);
+        }
+
+        DB::transaction(function () use ($transaction) {
+            foreach ($transaction->items as $item) {
+                if ($item->product) {
+                    $item->product->increment('stock', $item->quantity);
+                }
+            }
+            $transaction->update(['status' => 'Voided']);
+        });
+
+        return back()->with('success', __('transaction.void_success'));
+    }
+
+    /**
+     * Refund the transaction.
+     */
+    public function refund(Transaction $transaction)
+    {
+        if (!in_array($transaction->status, ['Paid', 'Completed'])) {
+            return back()->withErrors(['error' => __('transaction.invalid_status')]);
+        }
+
+        DB::transaction(function () use ($transaction) {
+            foreach ($transaction->items as $item) {
+                if ($item->product) {
+                    $item->product->increment('stock', $item->quantity);
+                }
+            }
+            $transaction->update(['status' => 'Refunded']);
+        });
+
+        return back()->with('success', __('transaction.refund_success'));
+    }
+
+    /**
+     * Delete a specific transaction (Only Draft/Pending).
+     */
+    public function destroy(Request $request, Transaction $transaction)
+    {
+        if (!in_array($transaction->status, ['Draft', 'Pending'])) {
+            return back()->withErrors(['error' => __('transaction.delete_invalid_status')]);
+        }
+
         $request->validate([
             'password' => 'required|string',
         ]);
 
-        if (!\Illuminate\Support\Facades\Hash::check($request->password, auth()->user()->password)) {
-            return redirect()->back()->withErrors(['password' => __('transaction.password_incorrect')])->withInput();
+        if (!Hash::check($request->password, auth()->user()->password)) {
+            return back()->withErrors(['password' => __('transaction.password_incorrect')]);
         }
 
-        // Delete all transactions (DB transaction used for safety to ensure items cascade properly depending on DB setup)
-        \Illuminate\Support\Facades\DB::transaction(function () {
-            // Delete items first if cascade isn't configured, though our migration has cascadeOnDelete()
-            \App\Models\TransactionItem::query()->delete();
-            \App\Models\Transaction::query()->delete();
+        DB::transaction(function () use ($transaction) {
+            $transaction->items()->delete();
+            $transaction->delete();
         });
 
-        return redirect()->route('transactions.index')->with('success', __('transaction.history_deleted_success'));
+        return redirect()->route('transactions.index')->with('success', __('transaction.delete_success'));
     }
+
 }

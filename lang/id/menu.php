@@ -10,4 +10,6 @@ return [
     'profile' => 'Profil',
     'logout' => 'Keluar',
     'settings' => 'Pengaturan',
+    'general_settings' => 'Pengaturan Umum',
+    'maintenance' => 'Pemeliharaan',
 ];
