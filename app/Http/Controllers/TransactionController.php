@@ -90,7 +90,7 @@ class TransactionController extends Controller
         ]);
 
         if (!\Illuminate\Support\Facades\Hash::check($request->password, auth()->user()->password)) {
-            return redirect()->back()->withErrors(['password' => 'Kata sandi yang Anda masukkan salah.'])->withInput();
+            return redirect()->back()->withErrors(['password' => __('transaction.password_incorrect')])->withInput();
         }
 
         // Delete all transactions (DB transaction used for safety to ensure items cascade properly depending on DB setup)
@@ -100,6 +100,6 @@ class TransactionController extends Controller
             \App\Models\Transaction::query()->delete();
         });
 
-        return redirect()->route('transactions.index')->with('success', 'Seluruh riwayat transaksi berhasil dihapus.');
+        return redirect()->route('transactions.index')->with('success', __('transaction.history_deleted_success'));
     }
 }

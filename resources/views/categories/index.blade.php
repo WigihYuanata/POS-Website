@@ -2,10 +2,10 @@
     <x-slot name="header">
         <div class="flex justify-between items-center">
             <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                {{ __('Kategori') }}
+                {{ __('category.title') }}
             </h2>
             <a href="{{ route('categories.create') }}" class="bg-brand-orange hover:bg-[#E05A1F] text-white px-4 py-2 rounded-lg font-bold text-sm shadow-sm transition-colors">
-                + Tambah Kategori
+                + {{ __('category.add') }}
             </a>
         </div>
     </x-slot>
@@ -30,9 +30,9 @@
                     <table class="w-full text-sm text-left text-gray-600">
                         <thead class="text-xs text-gray-700 uppercase bg-gray-50 border-b border-gray-200">
                             <tr>
-                                <th scope="col" class="px-6 py-4 font-extrabold">Nama</th>
-                                <th scope="col" class="px-6 py-4 font-extrabold">Deskripsi</th>
-                                <th scope="col" class="px-6 py-4 font-extrabold text-right">Aksi</th>
+                                <th scope="col" class="px-6 py-4 font-extrabold">{{ __('category.name') }}</th>
+                                <th scope="col" class="px-6 py-4 font-extrabold">{{ __('category.description') }}</th>
+                                <th scope="col" class="px-6 py-4 font-extrabold text-right">{{ __('ui.action') }}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -46,11 +46,11 @@
                                     </td>
                                     <td class="px-6 py-4 text-right">
                                         <div class="flex justify-end gap-3">
-                                            <a href="{{ route('categories.edit', $category) }}" class="font-bold text-blue-600 hover:text-blue-800">Edit</a>
-                                            <form action="{{ route('categories.destroy', $category) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus kategori ini?');">
+                                            <a href="{{ route('categories.edit', $category) }}" class="font-bold text-blue-600 hover:text-blue-800">{{ __('ui.edit') }}</a>
+                                            <form action="{{ route('categories.destroy', $category) }}" method="POST" onsubmit="return confirm('{{ __('category.confirm_delete') }}');">
                                                 @csrf
                                                 @method('DELETE')
-                                                <button type="submit" class="font-bold text-red-600 hover:text-red-800">Hapus</button>
+                                                <button type="submit" class="font-bold text-red-600 hover:text-red-800">{{ __('ui.delete') }}</button>
                                             </form>
                                         </div>
                                     </td>
@@ -58,7 +58,7 @@
                             @empty
                                 <tr>
                                     <td colspan="3" class="px-6 py-8 text-center text-gray-500 font-semibold">
-                                        Belum ada kategori yang ditemukan. Buat satu untuk memulai.
+                                        {{ __('category.empty') }}
                                     </td>
                                 </tr>
                             @endforelse

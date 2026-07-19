@@ -2,10 +2,10 @@
     <x-slot name="header">
         <div class="flex justify-between items-center">
             <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                {{ __('Pelanggan') }}
+                {{ __('customer.title') }}
             </h2>
             <a href="{{ route('customers.create') }}" class="bg-brand-orange text-white px-4 py-2 rounded-md font-bold text-sm shadow-sm hover:bg-[#E05A1F] transition-colors">
-                + Tambah Pelanggan
+                + {{ __('customer.add') }}
             </a>
         </div>
     </x-slot>
@@ -31,10 +31,10 @@
                         <table class="w-full text-sm text-left text-gray-500">
                             <thead class="text-xs text-gray-700 uppercase bg-gray-50">
                                 <tr>
-                                    <th scope="col" class="px-6 py-3">Nama</th>
-                                    <th scope="col" class="px-6 py-3">No. HP</th>
-                                    <th scope="col" class="px-6 py-3">Email</th>
-                                    <th scope="col" class="px-6 py-3 text-right">Aksi</th>
+                                    <th scope="col" class="px-6 py-3">{{ __('customer.name') }}</th>
+                                    <th scope="col" class="px-6 py-3">{{ __('customer.phone') }}</th>
+                                    <th scope="col" class="px-6 py-3">{{ __('customer.email') }}</th>
+                                    <th scope="col" class="px-6 py-3 text-right">{{ __('ui.action') }}</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -50,11 +50,11 @@
                                             {{ $customer->email ?? '-' }}
                                         </td>
                                         <td class="px-6 py-4 text-right">
-                                            <a href="{{ route('customers.edit', $customer) }}" class="text-blue-600 hover:text-blue-900 font-semibold mr-3">Edit</a>
-                                            <form action="{{ route('customers.destroy', $customer) }}" method="POST" class="inline-block" onsubmit="return confirm('Apakah Anda yakin ingin menghapus pelanggan ini?');">
+                                            <a href="{{ route('customers.edit', $customer) }}" class="text-blue-600 hover:text-blue-900 font-semibold mr-3">{{ __('ui.edit') }}</a>
+                                            <form action="{{ route('customers.destroy', $customer) }}" method="POST" class="inline-block" onsubmit="return confirm('{{ __('customer.confirm_delete') }}');">
                                                 @csrf
                                                 @method('DELETE')
-                                                <button type="submit" class="text-red-600 hover:text-red-900 font-semibold">Hapus</button>
+                                                <button type="submit" class="text-red-600 hover:text-red-900 font-semibold">{{ __('ui.delete') }}</button>
                                             </form>
                                         </td>
                                     </tr>
@@ -62,7 +62,7 @@
                                     <tr>
                                         <td colspan="4" class="px-6 py-8 text-center text-gray-500">
                                             <svg class="mx-auto h-12 w-12 text-gray-400 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
-                                            Belum ada pelanggan yang ditemukan.
+                                            {{ __('customer.empty') }}
                                         </td>
                                     </tr>
                                 @endforelse

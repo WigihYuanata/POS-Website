@@ -38,7 +38,7 @@ class CashierController extends Controller
 
             return response()->json([
                 'success' => true,
-                'message' => 'Checkout berhasil',
+                'message' => __('pos.checkout_success'),
                 'transaction_id' => $transaction->id
             ]);
 
@@ -51,7 +51,7 @@ class CashierController extends Controller
             Log::error('Checkout Error: ' . $e->getMessage());
             return response()->json([
                 'success' => false,
-                'message' => 'Checkout gagal. Silakan coba lagi.'
+                'message' => __('pos.checkout_failed')
             ], 500);
         }
     }

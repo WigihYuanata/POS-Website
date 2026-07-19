@@ -22,7 +22,7 @@ class CategoryController extends Controller
     public function store(CategoryRequest $request)
     {
         Category::create($request->validated());
-        return redirect()->route('categories.index')->with('success', 'Kategori berhasil ditambahkan.');
+        return redirect()->route('categories.index')->with('success', __('category.success_add'));
     }
 
     public function edit(Category $category)
@@ -33,19 +33,19 @@ class CategoryController extends Controller
     public function update(CategoryRequest $request, Category $category)
     {
         $category->update($request->validated());
-        return redirect()->route('categories.index')->with('success', 'Kategori berhasil diperbarui.');
+        return redirect()->route('categories.index')->with('success', __('category.success_update'));
     }
 
     public function destroy(Category $category)
     {
         try {
             $category->delete();
-            return redirect()->route('categories.index')->with('success', 'Kategori berhasil dihapus.');
+            return redirect()->route('categories.index')->with('success', __('category.success_delete'));
         } catch (\Illuminate\Database\QueryException $e) {
             if ($e->getCode() == '23000') {
-                return redirect()->route('categories.index')->with('error', 'Kategori ini tidak dapat dihapus karena masih menaut pada produk yang terdaftar.');
+                return redirect()->route('categories.index')->with('error', __('category.error_delete'));
             }
-            return redirect()->route('categories.index')->with('error', 'Terjadi kesalahan saat menghapus kategori.');
+            return redirect()->route('categories.index')->with('error', __('category.error_general'));
         }
     }
 }

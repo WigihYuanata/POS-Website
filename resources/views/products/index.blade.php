@@ -2,10 +2,10 @@
     <x-slot name="header">
         <div class="flex justify-between items-center">
             <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                {{ __('Produk') }}
+                {{ __('product.title') }}
             </h2>
             <a href="{{ route('products.create') }}" class="bg-brand-orange hover:bg-[#E05A1F] text-white px-4 py-2 rounded-lg font-bold text-sm shadow-sm transition-colors">
-                + Tambah Produk
+                + {{ __('product.add') }}
             </a>
         </div>
     </x-slot>
@@ -30,12 +30,12 @@
                     <table class="w-full text-sm text-left text-gray-600">
                         <thead class="text-xs text-gray-700 uppercase bg-gray-50 border-b border-gray-200">
                             <tr>
-                                <th scope="col" class="px-6 py-4 font-extrabold w-16">Gambar</th>
-                                <th scope="col" class="px-6 py-4 font-extrabold">Nama</th>
-                                <th scope="col" class="px-6 py-4 font-extrabold">Kategori</th>
-                                <th scope="col" class="px-6 py-4 font-extrabold">Harga</th>
-                                <th scope="col" class="px-6 py-4 font-extrabold text-center">Stok</th>
-                                <th scope="col" class="px-6 py-4 font-extrabold text-right">Aksi</th>
+                                <th scope="col" class="px-6 py-4 font-extrabold w-16">{{ __('product.image') }}</th>
+                                <th scope="col" class="px-6 py-4 font-extrabold">{{ __('product.name') }}</th>
+                                <th scope="col" class="px-6 py-4 font-extrabold">{{ __('product.category') }}</th>
+                                <th scope="col" class="px-6 py-4 font-extrabold">{{ __('product.price') }}</th>
+                                <th scope="col" class="px-6 py-4 font-extrabold text-center">{{ __('product.stock') }}</th>
+                                <th scope="col" class="px-6 py-4 font-extrabold text-right">{{ __('ui.action') }}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -45,7 +45,7 @@
                                         @if($product->image)
                                             <img src="{{ $product->image }}" alt="{{ $product->name }}" class="w-10 h-10 object-cover rounded shadow-sm">
                                         @else
-                                            <div class="w-10 h-10 bg-gray-200 rounded flex items-center justify-center text-xs text-gray-400">No Img</div>
+                                            <div class="w-10 h-10 bg-gray-200 rounded flex items-center justify-center text-[10px] text-gray-400 font-bold text-center leading-tight">{!! nl2br(e(__('product.no_image'))) !!}</div>
                                         @endif
                                     </td>
                                     <td class="px-6 py-4 font-bold text-gray-900 whitespace-nowrap">
@@ -53,7 +53,7 @@
                                     </td>
                                     <td class="px-6 py-4">
                                         <span class="bg-gray-100 text-gray-700 px-2 py-1 rounded text-xs font-semibold">
-                                            {{ $product->category->name ?? 'None' }}
+                                            {{ $product->category->name ?? __('ui.none') }}
                                         </span>
                                     </td>
                                     <td class="px-6 py-4 font-bold text-gray-900">
@@ -68,11 +68,11 @@
                                     </td>
                                     <td class="px-6 py-4 text-right">
                                         <div class="flex justify-end gap-3">
-                                            <a href="{{ route('products.edit', $product) }}" class="font-bold text-blue-600 hover:text-blue-800">Edit</a>
-                                            <form action="{{ route('products.destroy', $product) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus produk ini?');">
+                                            <a href="{{ route('products.edit', $product) }}" class="font-bold text-blue-600 hover:text-blue-800">{{ __('ui.edit') }}</a>
+                                            <form action="{{ route('products.destroy', $product) }}" method="POST" onsubmit="return confirm('{{ __('product.confirm_delete') }}');">
                                                 @csrf
                                                 @method('DELETE')
-                                                <button type="submit" class="font-bold text-red-600 hover:text-red-800">Hapus</button>
+                                                <button type="submit" class="font-bold text-red-600 hover:text-red-800">{{ __('ui.delete') }}</button>
                                             </form>
                                         </div>
                                     </td>
@@ -80,7 +80,7 @@
                             @empty
                                 <tr>
                                     <td colspan="6" class="px-6 py-8 text-center text-gray-500 font-semibold">
-                                        Belum ada produk yang ditemukan. Buat satu untuk memulai.
+                                        {{ __('product.empty') }}
                                     </td>
                                 </tr>
                             @endforelse

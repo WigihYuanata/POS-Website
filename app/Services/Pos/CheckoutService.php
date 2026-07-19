@@ -47,7 +47,7 @@ class CheckoutService
                 $product = Product::lockForUpdate()->findOrFail($item['cartId']);
                 
                 if ($product->stock < $item['quantity']) {
-                    throw new \InvalidArgumentException("Stok tidak mencukupi untuk produk: {$product->name}");
+                    throw new \InvalidArgumentException(__('pos.stock_insufficient', ['name' => $product->name]));
                 }
                 
                 $product->stock -= $item['quantity'];

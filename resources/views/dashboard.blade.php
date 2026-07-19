@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Analitik Dasbor') }}
+            {{ __('dashboard.title') }}
         </h2>
     </x-slot>
 
@@ -37,7 +37,7 @@
                 <div class="bg-white rounded-2xl shadow-sm p-6 border border-gray-100 flex flex-col justify-between hover:shadow-md transition-shadow">
                     <div class="flex justify-between items-start">
                         <div>
-                            <p class="text-sm font-medium text-gray-500 mb-1">Pendapatan Hari Ini</p>
+                            <p class="text-sm font-medium text-gray-500 mb-1">{{ __('dashboard.total_revenue') }}</p>
                             <h3 class="text-2xl font-extrabold text-gray-900">Rp {{ number_format($revenueToday, 0, ',', '.') }}</h3>
                         </div>
                         <div class="p-2 bg-green-50 rounded-lg">
@@ -50,7 +50,7 @@
                 <div class="bg-white rounded-2xl shadow-sm p-6 border border-gray-100 flex flex-col justify-between hover:shadow-md transition-shadow">
                     <div class="flex justify-between items-start">
                         <div>
-                            <p class="text-sm font-medium text-gray-500 mb-1">Total Pendapatan</p>
+                            <p class="text-sm font-medium text-gray-500 mb-1">{{ __('dashboard.total_revenue') }}</p>
                             <h3 class="text-2xl font-extrabold text-gray-900">Rp {{ number_format($totalRevenue, 0, ',', '.') }}</h3>
                         </div>
                         <div class="p-2 bg-blue-50 rounded-lg">
@@ -63,7 +63,7 @@
                 <div class="bg-white rounded-2xl shadow-sm p-6 border border-gray-100 flex flex-col justify-between hover:shadow-md transition-shadow">
                     <div class="flex justify-between items-start">
                         <div>
-                            <p class="text-sm font-medium text-gray-500 mb-1">Pesanan Hari Ini</p>
+                            <p class="text-sm font-medium text-gray-500 mb-1">{{ __('dashboard.total_orders') }}</p>
                             <h3 class="text-2xl font-extrabold text-gray-900">{{ number_format($transactionsToday) }}</h3>
                         </div>
                         <div class="p-2 bg-orange-50 rounded-lg">
@@ -76,7 +76,7 @@
                 <div class="bg-white rounded-2xl shadow-sm p-6 border border-gray-100 flex flex-col justify-between hover:shadow-md transition-shadow">
                     <div class="flex justify-between items-start">
                         <div>
-                            <p class="text-sm font-medium text-gray-500 mb-1">Total Pesanan</p>
+                            <p class="text-sm font-medium text-gray-500 mb-1">{{ __('dashboard.total_orders') }}</p>
                             <h3 class="text-2xl font-extrabold text-gray-900">{{ number_format($totalTransactions) }}</h3>
                         </div>
                         <div class="p-2 bg-purple-50 rounded-lg">
@@ -198,8 +198,8 @@
                 <!-- Recent Transactions -->
                 <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
                     <div class="p-6 border-b border-gray-100 flex justify-between items-center">
-                        <h3 class="text-lg font-bold text-gray-900">Transaksi Terbaru</h3>
-                        <a href="{{ route('transactions.index') }}" class="text-sm font-semibold text-brand-orange hover:text-[#E05A1F]">Lihat Semua</a>
+                        <h3 class="text-lg font-bold text-gray-900">{{ __('dashboard.recent_transactions') }}</h3>
+                        <a href="{{ route('transactions.index') }}" class="text-sm font-semibold text-brand-orange hover:text-[#E05A1F]">{{ __('dashboard.view_all') }}</a>
                     </div>
                     <div class="overflow-x-auto">
                         <table class="w-full text-sm text-left text-gray-500">
@@ -227,7 +227,7 @@
                                     </tr>
                                 @empty
                                     <tr>
-                                        <td colspan="3" class="px-6 py-4 text-center text-gray-500">Belum ada transaksi.</td>
+                                        <td colspan="3" class="px-6 py-4 text-center text-gray-500">{{ __('dashboard.no_transactions') }}</td>
                                     </tr>
                                 @endforelse
                             </tbody>

@@ -29,7 +29,7 @@ class CustomerController extends Controller
 
         Customer::create($validated);
 
-        return redirect()->route('customers.index')->with('success', 'Pelanggan berhasil ditambahkan.');
+        return redirect()->route('customers.index')->with('success', __('customer.success_add'));
     }
 
     public function edit(Customer $customer)
@@ -48,19 +48,19 @@ class CustomerController extends Controller
 
         $customer->update($validated);
 
-        return redirect()->route('customers.index')->with('success', 'Pelanggan berhasil diperbarui.');
+        return redirect()->route('customers.index')->with('success', __('customer.success_update'));
     }
 
     public function destroy(Customer $customer)
     {
         try {
             $customer->delete();
-            return redirect()->route('customers.index')->with('success', 'Pelanggan berhasil dihapus.');
+            return redirect()->route('customers.index')->with('success', __('customer.success_delete'));
         } catch (\Illuminate\Database\QueryException $e) {
             if ($e->getCode() == '23000') {
-                return redirect()->route('customers.index')->with('error', 'Pelanggan ini tidak dapat dihapus karena sudah memiliki riwayat transaksi.');
+                return redirect()->route('customers.index')->with('error', __('customer.error_delete'));
             }
-            return redirect()->route('customers.index')->with('error', 'Terjadi kesalahan saat menghapus pelanggan.');
+            return redirect()->route('customers.index')->with('error', __('customer.error_general'));
         }
     }
 }

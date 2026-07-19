@@ -21,7 +21,7 @@
                     <div class="text-xl font-extrabold tracking-tight"><span class="text-brand-orange">RV</span> Caffe</div>
                     <a href="{{ route('dashboard') }}" class="hidden sm:flex items-center gap-2 text-sm font-bold text-gray-600 hover:text-brand-orange transition-colors">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
-                        Dasbor Admin
+                        {{ __('dashboard.title') }}
                     </a>
                 </div>
 
@@ -30,16 +30,16 @@
                     <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                         <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
                     </div>
-                    <input type="text" class="block w-full pl-10 pr-3 py-2 bg-gray-100 border-transparent rounded-lg text-sm text-gray-900 placeholder-gray-500 focus:border-gray-300 focus:bg-white focus:ring-0 outline-none transition-colors" placeholder="Search menu...">
+                    <input type="text" class="block w-full pl-10 pr-3 py-2 bg-gray-100 border-transparent rounded-lg text-sm text-gray-900 placeholder-gray-500 focus:border-gray-300 focus:bg-white focus:ring-0 outline-none transition-colors" placeholder="{{ __('pos.search_menu') }}">
                 </div>
 
                 <!-- Right: Profile & Logout -->
                 <div class="flex items-center gap-4">
                     <div class="hidden sm:flex items-center gap-2">
                         <div class="text-right min-w-0">
-                            <p class="text-sm font-bold text-gray-900 truncate leading-tight">{{ auth()->user()->name ?? 'Cashier' }}</p>
+                            <p class="text-sm font-bold text-gray-900 truncate leading-tight">{{ auth()->user()->name ?? __('transaction.cashier') }}</p>
                         </div>
-                        <img src="https://ui-avatars.com/api/?name={{ urlencode(auth()->user()->name ?? 'User') }}&color=F99C70&background=FFF5F0" alt="Avatar" class="w-8 h-8 rounded-full">
+                        <img src="https://ui-avatars.com/api/?name={{ urlencode(auth()->user()->name ?? 'Pengguna') }}&color=F99C70&background=FFF5F0" alt="Avatar" class="w-8 h-8 rounded-full">
                     </div>
                     <form method="POST" action="{{ route('logout') }}" class="m-0 p-0 flex">
                         @csrf
@@ -63,7 +63,7 @@
                         @click="selectedCategory = null"
                         :class="selectedCategory === null ? 'bg-gray-900 text-white shadow-sm' : 'bg-white text-gray-600 hover:bg-gray-100 border border-gray-200'"
                         class="px-4 py-2 text-sm font-semibold rounded-full whitespace-nowrap transition-colors">
-                        All Items
+                        {{ __('pos.all_menus') }}
                     </button>
                     <template x-for="cat in categories" :key="cat.id">
                         <button 
@@ -92,10 +92,10 @@
                                 
                                 <!-- Stock Badges -->
                                 <div x-show="product.stock <= 5 && product.stock > 0" class="absolute top-2 right-2 bg-red-100 text-red-600 px-2 py-1 rounded text-[10px] font-extrabold shadow-sm tracking-wide">
-                                    Low: <span x-text="product.stock"></span>
+                                    {{ __('pos.stock_left') }}: <span x-text="product.stock"></span>
                                 </div>
                                 <div x-show="product.stock === 0" class="absolute inset-0 bg-white/60 backdrop-blur-[2px] flex items-center justify-center">
-                                    <span class="bg-red-500 text-white px-3 py-1 rounded-full text-xs font-bold shadow-md">Sold Out</span>
+                                    <span class="bg-red-500 text-white px-3 py-1 rounded-full text-xs font-bold shadow-md">{{ __('pos.out_of_stock') }}</span>
                                 </div>
                             </div>
                             
@@ -120,7 +120,7 @@
                 <template x-if="filteredProducts.length === 0">
                     <div class="flex flex-col items-center justify-center py-24 text-gray-400">
                         <svg class="w-16 h-16 text-gray-300 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
-                        <p class="text-lg font-bold text-gray-500">Tidak ada menu tersedia</p>
+                        <p class="text-lg font-bold text-gray-500">{{ __('pos.no_menu_available') }}</p>
                     </div>
                 </template>
             </div>
@@ -129,7 +129,7 @@
                 <button @click="cartOpen = true" class="w-full h-[56px] bg-gray-900 text-white rounded-xl shadow-2xl flex items-center justify-between px-6 focus:outline-none">
                     <div class="flex items-center gap-3">
                         <div class="bg-gray-700 w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold" x-text="cartTotalItems"></div>
-                        <span class="font-bold text-sm">Lihat Pesanan</span>
+                        <span class="font-bold text-sm">{{ __('pos.view_order') }}</span>
                     </div>
                     <span class="font-extrabold text-brand-orange" x-text="formatRupiah(totalAmount)"></span>
                 </button>
@@ -146,7 +146,7 @@
             <div class="px-6 py-4 border-b border-gray-200 bg-white flex justify-between items-center sticky top-0 z-10 shadow-sm">
                 <h2 class="text-xl font-extrabold text-gray-900 tracking-tight flex items-center gap-2">
                     <svg class="w-5 h-5 text-brand-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
-                    Pesanan Saat Ini
+                    {{ __('pos.current_order') }}
                 </h2>
                 <button @click="cartOpen = false" class="lg:hidden text-gray-400 hover:text-gray-900 p-2">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
@@ -156,14 +156,14 @@
             <!-- 2. Order Type & Customer -->
             <div class="px-6 py-4 border-b border-gray-100 flex-shrink-0 bg-white flex flex-col gap-3">
                 <div class="flex p-1 bg-gray-100 rounded-lg">
-                    <button @click="orderType = 'Dine In'" :class="orderType === 'Dine In' ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-500 hover:text-gray-900'" class="flex-1 py-2 text-sm font-bold rounded-md transition-colors">Dine In</button>
-                    <button @click="orderType = 'Takeaway'" :class="orderType === 'Takeaway' ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-500 hover:text-gray-900'" class="flex-1 py-2 text-sm font-bold rounded-md transition-colors">Takeaway</button>
-                    <button @click="orderType = 'Delivery'" :class="orderType === 'Delivery' ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-500 hover:text-gray-900'" class="flex-1 py-2 text-sm font-bold rounded-md transition-colors">Delivery</button>
+                    <button @click="orderType = 'Dine In'" :class="orderType === 'Dine In' ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-500 hover:text-gray-900'" class="flex-1 py-2 text-sm font-bold rounded-md transition-colors">{{ __('pos.dine_in') }}</button>
+                    <button @click="orderType = 'Takeaway'" :class="orderType === 'Takeaway' ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-500 hover:text-gray-900'" class="flex-1 py-2 text-sm font-bold rounded-md transition-colors">{{ __('pos.takeaway') }}</button>
+                    <button @click="orderType = 'Delivery'" :class="orderType === 'Delivery' ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-500 hover:text-gray-900'" class="flex-1 py-2 text-sm font-bold rounded-md transition-colors">{{ __('pos.delivery') }}</button>
                 </div>
                 
                 <div class="relative">
                     <select x-model="selectedCustomer" class="block w-full pl-3 pr-10 py-2 text-sm bg-gray-50 border-gray-200 focus:border-brand-orange focus:ring-brand-orange rounded-lg text-gray-900 appearance-none font-medium">
-                        <option value="">Walk-in Customer (Guest)</option>
+                        <option value="">{{ __('pos.guest_customer') }}</option>
                         @foreach($customers as $customer)
                             <option value="{{ $customer->id }}">{{ $customer->name }} {{ $customer->phone ? '- ' . $customer->phone : '' }}</option>
                         @endforeach
@@ -175,8 +175,8 @@
             <div class="flex-1 overflow-y-auto p-6 space-y-4 no-scrollbar bg-gray-50">
                 <div x-show="cart.length === 0" class="flex flex-col items-center justify-center h-64 text-gray-400">
                     <svg class="w-16 h-16 mb-4 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
-                    <p class="text-sm font-medium">Keranjang masih kosong</p>
-                    <p class="text-xs mt-1">Tambahkan produk dari menu</p>
+                    <p class="text-sm font-medium">{{ __('pos.cart_empty') }}</p>
+                    <p class="text-xs mt-1">{{ __('pos.add_product_msg') }}</p>
                 </div>
 
                 <template x-for="item in cart" :key="item.cartId">
@@ -215,24 +215,24 @@
             <div class="p-6 bg-white border-t border-gray-200 flex-shrink-0">
                 <div class="space-y-3 mb-6">
                     <div class="flex justify-between items-center mb-2">
-                        <span class="text-gray-600 font-medium">Subtotal</span>
+                        <span class="text-gray-600 font-medium">{{ __('transaction.subtotal') }}</span>
                         <span class="font-bold text-gray-900" x-text="formatRupiah(totalAmount)"></span>
                     </div>
                     <div class="flex justify-between items-center mb-4">
-                        <span class="text-gray-600 font-medium">Pajak (10%)</span>
+                        <span class="text-gray-600 font-medium">{{ __('transaction.tax_10') }}</span>
                         <span class="font-bold text-gray-900" x-text="formatRupiah(totalAmount * 0.1)"></span>
                     </div>
                     <div class="flex justify-between items-center pt-4 border-t border-gray-200">
-                        <span class="text-lg font-bold text-gray-900">Total</span>
+                        <span class="text-lg font-bold text-gray-900">{{ __('transaction.total') }}</span>
                         <span class="text-2xl font-extrabold text-brand-orange" x-text="formatRupiah(totalAmount * 1.1)"></span>
                     </div>
                 </div>
                 
                 <button @click="openPaymentModal()" :disabled="cart.length === 0 || isProcessing" class="w-full h-[56px] bg-brand-orange text-white text-base font-bold rounded-xl shadow-sm hover:bg-[#E05A1F] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-orange transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2">
-                    <span x-show="!isProcessing">Bayar</span>
+                    <span x-show="!isProcessing">{{ __('pos.pay') }}</span>
                     <span x-show="isProcessing" style="display: none;" class="flex items-center gap-2">
                         <svg class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
-                        Memproses...
+                        {{ __('pos.processing') }}
                     </span>
                 </button>
             </div>
@@ -257,7 +257,7 @@
             
             <div class="bg-white px-6 pt-5 pb-6">
                 <div class="flex justify-between items-center mb-5">
-                    <h3 class="text-xl leading-6 font-bold text-gray-900" id="modal-title">Pilih Metode Pembayaran</h3>
+                    <h3 class="text-xl leading-6 font-bold text-gray-900" id="modal-title">{{ __('pos.choose_payment') }}</h3>
                     <button @click="paymentModalOpen = false" class="text-gray-400 hover:text-gray-900 transition-colors focus:outline-none">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                     </button>
@@ -269,8 +269,8 @@
                             <svg class="w-6 h-6 text-brand-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
                         </div>
                         <div class="flex-1 text-left">
-                            <h4 class="text-base font-bold text-gray-900">Tunai</h4>
-                            <p class="text-sm text-gray-500">Bayar dengan uang fisik</p>
+                            <h4 class="text-base font-bold text-gray-900">{{ __('pos.cash') }}</h4>
+                            <p class="text-sm text-gray-500">{{ __('pos.cash_desc') }}</p>
                         </div>
                         <div x-show="paymentMethod === 'Cash'" class="text-brand-orange">
                             <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
@@ -282,8 +282,8 @@
                             <svg class="w-6 h-6 text-brand-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm14 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"></path></svg>
                         </div>
                         <div class="flex-1 text-left">
-                            <h4 class="text-base font-bold text-gray-900">QRIS / E-Wallet</h4>
-                            <p class="text-sm text-gray-500">Pindai barcode untuk membayar</p>
+                            <h4 class="text-base font-bold text-gray-900">{{ __('pos.qris') }}</h4>
+                            <p class="text-sm text-gray-500">{{ __('pos.qris_desc') }}</p>
                         </div>
                         <div x-show="paymentMethod === 'QRIS'" class="text-brand-orange">
                             <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
@@ -295,30 +295,30 @@
                 <div x-show="paymentMethod === 'QRIS'" x-transition class="mb-6 bg-white border border-gray-200 rounded-xl p-6 flex flex-col items-center justify-center shadow-sm">
                     <div class="flex items-center gap-2 mb-4">
                         <svg class="w-6 h-6 text-brand-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm14 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"></path></svg>
-                        <h4 class="text-sm font-extrabold text-gray-900">Pindai QRIS untuk Membayar</h4>
+                        <h4 class="text-sm font-extrabold text-gray-900">{{ __('pos.scan_qris') }}</h4>
                     </div>
                     <div class="bg-gray-50 p-2 rounded-xl shadow-inner border border-gray-100 mb-3">
                         <img :src="'https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=RVCAFFE-' + Date.now()" alt="QRIS Code" class="w-40 h-40 object-contain rounded-lg">
                     </div>
                     <p class="text-xs font-semibold text-gray-500 text-center bg-gray-100 px-3 py-1 rounded-full mb-3">
-                        Jumlah: <span class="text-brand-orange font-bold" x-text="formatRupiah(totalAmount * 1.1)"></span>
+                        {{ __('transaction.total') }}: <span class="text-brand-orange font-bold" x-text="formatRupiah(totalAmount * 1.1)"></span>
                     </p>
                     
                     <div class="bg-blue-50 border border-blue-200 p-3 rounded-lg w-full text-center">
                         <p class="text-xs text-blue-700 italic">
-                            *Gambar QRIS ini hanya sebagai contoh / simulasi. Nantinya QRIS akan otomatis terbuat dan ketika pembayaran terkonfirmasi maka akan otomatis tercetak struk dan dana masuk ke rekening Anda.
+                            {{ __('pos.qris_simulation_note') }}
                         </p>
                     </div>
                 </div>
             </div>
             
             <div class="bg-gray-50 px-6 py-4 flex items-center justify-between border-t border-gray-200">
-                <div class="text-lg font-bold text-gray-900" x-text="'Total: ' + formatRupiah(totalAmount * 1.1)"></div>
+                <div class="text-lg font-bold text-gray-900" x-text="'{{ __('transaction.total') }}: ' + formatRupiah(totalAmount * 1.1)"></div>
                 <button @click="processCheckout()" :disabled="!paymentMethod || isProcessing" class="px-6 py-2.5 bg-brand-orange text-white font-bold rounded-lg shadow-sm hover:bg-[#E05A1F] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-orange transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2">
-                    <span x-show="!isProcessing">Konfirmasi Pembayaran</span>
+                    <span x-show="!isProcessing">{{ __('pos.confirm_payment') }}</span>
                     <span x-show="isProcessing" style="display: none;" class="flex items-center gap-2">
                         <svg class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
-                        Memproses...
+                        {{ __('pos.processing') }}
                     </span>
                 </button>
             </div>
@@ -358,7 +358,7 @@
 
                 addToCart(product, qty) {
                     if (product.stock === 0) {
-                        this.showToast('Stok produk habis!');
+                        this.showToast('{{ __('pos.out_of_stock_msg') }}');
                         return;
                     }
                     
@@ -367,7 +367,7 @@
                     
                     const currentCartQty = existing ? existing.quantity : 0;
                     if (currentCartQty + qty > product.stock) {
-                        this.showToast(`Stok tidak cukup! Hanya tersedia ${product.stock}.`);
+                        this.showToast('{{ __('pos.stock_not_enough') }}' + product.stock + '.');
                         return;
                     }
                     
@@ -376,7 +376,7 @@
                     } else {
                         this.cart.push({ ...product, cartId: cartId, quantity: qty });
                     }
-                    this.showToast(`Berhasil menambahkan ${qty} ${product.name}`);
+                    this.showToast('{{ __('pos.success_add') }} ' + qty + ' ' + product.name);
                 },
 
                 increaseCartQty(cartId) {
@@ -385,7 +385,7 @@
                         if (item.quantity < item.stock) {
                             item.quantity++;
                         } else {
-                            this.showToast(`Batas maksimal stok untuk ${item.name} tercapai`);
+                            this.showToast('{{ __('pos.max_stock_reached') }} ' + item.name);
                         }
                     }
                 },
@@ -458,13 +458,13 @@
                         const result = await response.json();
 
                         if (response.ok && result.success) {
-                            this.showToast('Transaksi berhasil!');
+                            this.showToast('{{ __('pos.transaction_success') }}');
                             this.cart = []; // clear cart
                             this.paymentModalOpen = false;
                             // Redirect to receipt
                             window.location.href = `/receipt/${result.transaction_id}`;
                         } else {
-                            let errorMsg = result.message || 'Pembayaran gagal.';
+                            let errorMsg = result.message || '{{ __('pos.payment_failed') }}';
                             if (result.errors) {
                                 errorMsg = Object.values(result.errors)[0][0]; // get first validation error
                             }
@@ -473,7 +473,7 @@
                         }
                     } catch (error) {
                         console.error('Error during checkout:', error);
-                        this.showToast('Terjadi kesalahan jaringan.');
+                        this.showToast('{{ __('pos.network_error') }}');
                     } finally {
                         this.isProcessing = false;
                     }

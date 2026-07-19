@@ -27,7 +27,7 @@ class ProductController extends Controller
     public function store(ProductRequest $request)
     {
         Product::create($request->validated());
-        return redirect()->route('products.index')->with('success', 'Produk berhasil ditambahkan.');
+        return redirect()->route('products.index')->with('success', __('product.success_add'));
     }
 
     public function edit(Product $product)
@@ -39,19 +39,19 @@ class ProductController extends Controller
     public function update(ProductRequest $request, Product $product)
     {
         $product->update($request->validated());
-        return redirect()->route('products.index')->with('success', 'Produk berhasil diperbarui.');
+        return redirect()->route('products.index')->with('success', __('product.success_update'));
     }
 
     public function destroy(Product $product)
     {
         try {
             $product->delete();
-            return redirect()->route('products.index')->with('success', 'Produk berhasil dihapus.');
+            return redirect()->route('products.index')->with('success', __('product.success_delete'));
         } catch (\Illuminate\Database\QueryException $e) {
             if ($e->getCode() == '23000') {
-                return redirect()->route('products.index')->with('error', 'Produk ini tidak dapat dihapus karena sudah digunakan dalam transaksi.');
+                return redirect()->route('products.index')->with('error', __('product.error_delete'));
             }
-            return redirect()->route('products.index')->with('error', 'Terjadi kesalahan saat menghapus produk.');
+            return redirect()->route('products.index')->with('error', __('product.error_general'));
         }
     }
 }
